@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Betty 澳洲房市觀察室 | Australia Property Insight</title>
+<meta name="description" content="提供台灣及海外華語買家澳洲房市資訊、城市分析、購屋指南與互動計算工具。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--surface:#fff;--ink:#14213d;--muted:#5b6475;--line:#d9d6cc;--navy:#14213d;--accent:#2f6f8f;--on-navy:#f6f4ee;--warn:#8a5a00;--warnbg:#fff4d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:70px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#ece9e0;--muted:#a3adc0;--line:#2a3856;--navy:#0a111e;--accent:#6fb3d2;--on-navy:#ece9e0;--warn:#f2c46b;--warnbg:#3a2f12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#ece9e0;--muted:#a3adc0;--line:#2a3856;--navy:#0a111e;--accent:#6fb3d2;--on-navy:#ece9e0;--warn:#f2c46b;--warnbg:#3a2f12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Noto Sans TC",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif TC",Georgia,serif;line-height:1.35;margin:0 0 .5em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif TC",serif;font-weight:700;text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--navy);color:var(--on-navy);padding:72px 0 80px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:14em}
+.hero p{max-width:34em;opacity:.88}
+.hero .tag{font-family:Georgia,serif;font-style:italic;opacity:.7;margin-top:24px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:12px 22px;font:500 16px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;border:1px solid currentColor;color:inherit}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.lead{max-width:40em;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:28px}
+.item{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+.item h3{font-size:1.05rem;margin-bottom:.2em}.item p{margin:0;color:var(--muted);font-size:15px}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cities span{border:1px solid var(--line);background:var(--surface);padding:8px 16px;border-radius:999px}
+.calc{display:grid;gap:28px;grid-template-columns:1fr 1fr;margin-top:28px;align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+label{display:block;font-size:14px;color:var(--muted);margin-top:14px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.tabs{display:flex;gap:8px;margin-top:24px}
+.tabs button{padding:8px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;font:inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;border-bottom:0;font-size:1.1em}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.warn{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:4px;font-size:14px;margin-top:14px}
+.ok{display:none;padding:24px;border:1px solid var(--accent);border-radius:8px;margin-top:20px}
+.two{display:grid;gap:0 16px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+footer{background:var(--navy);color:var(--on-navy);padding:40px 0;font-size:14px}
+footer p{margin:.3em 0;opacity:.8}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top">Betty 澳洲房市觀察室</a>
+<nav aria-label="主選單"><a href="#insights">房市觀察</a><a href="#cities">城市研究</a><a href="#guide">購屋指南</a><a href="#calculator">計算工具</a><a href="#listings">精選房源</a><a href="#about">關於 Betty</a><a href="#contact">預約諮詢</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>澳洲房地產，不只是買一間房。</h1>
+<p>從房價趨勢、租賃市場到城市發展，掌握澳洲房地產的重要資訊，找到適合自己的置產方向。</p>
+<div class="row"><a class="btn" href="#calculator">試算購屋成本</a><a class="btn alt" href="#contact">預約免費諮詢</a></div>
+<p class="tag">Understand the Market. Make Informed Property Decisions.</p>
+</div></div>
+
+<section id="intro"><div class="wrap">
+<h2>在買房之前，先看懂市場。</h2>
+<p class="lead">澳洲房地產市場受到人口成長、移民政策、利率、基礎建設及租賃需求等多項因素影響。無論你是為了子女留學、海外投資、未來移居，或是資產配置，都需要先了解市場，再評估適合自己的選擇。這裡將持續整理澳洲房地產資訊，讓複雜的市場數據變得更容易理解。</p>
+</div></section>
+
+<section id="insights"><div class="wrap">
+<h2>澳洲房市正在發生什麼事？</h2>
+<p class="lead">透過市場數據及最新資訊，追蹤澳洲主要城市的房價、租金、住宅供給及政策變化。</p>
+<div class="grid">
+<div class="item"><h3>房價趨勢</h3><p>中位房價、年度漲幅、歷史走勢</p></div>
+<div class="item"><h3>租賃市場</h3><p>租金、空置率、租金收益率</p></div>
+<div class="item"><h3>經濟指標</h3><p>利率、通膨、人口成長</p></div>
+<div class="item"><h3>政策觀察</h3><p>外國買家政策、稅務、購屋限制</p></div>
+<div class="item"><h3>市場分析</h3><p>城市比較、區域發展、未來供給</p></div>
+</div>
+<p class="note">資料來源以 ABS、RBA、ATO、各州政府及可靠房市研究機構為主。每週更新市場新聞與城市分析，每月發布四大城市房價及租金比較。</p>
+</div></section>
+
+<section id="cities"><div class="wrap">
+<h2>澳洲不同城市，有不同的置產邏輯。</h2>
+<p class="lead">每個城市的產業結構、人口組成、住宅供給及租賃市場都有所不同。我們從城市發展、交通建設、教育資源、生活機能及住宅市場等角度，分析各城市的特性。</p>
+<div class="cities"><span>Melbourne｜墨爾本</span><span>Brisbane｜布里斯本</span><span>Sydney｜雪梨</span><span>Gold Coast｜黃金海岸</span><span>Perth｜伯斯</span></div>
+<p class="note">每個城市頁面包含：城市介紹、房價趨勢、租金與空置率、人口與就業、生活圈、交通建設、適合的購屋族群、最新文章。</p>
+</div></section>
+
+<section id="guide"><div class="wrap">
+<h2>在澳洲買房之前，你需要知道的事。</h2>
+<p class="lead">跨國購屋涉及不同的法律、稅務、資金及交易流程。從購屋資格、外國投資審核、購屋成本到後續持有管理，整理購屋過程中需要了解的重要資訊。</p>
+<div class="grid">
+<div class="item"><h3>外國人可以在澳洲買房嗎？</h3><p>購屋資格與限制</p></div>
+<div class="item"><h3>澳洲買房完整流程</h3><p>從選屋到交割</p></div>
+<div class="item"><h3>FIRB 外國投資審核</h3><p>申請條件與費用</p></div>
+<div class="item"><h3>印花稅及額外稅費</h3><p>各州規則不同</p></div>
+<div class="item"><h3>貸款與資金規劃</h3><p>頭期款與貸款安排</p></div>
+<div class="item"><h3>持有成本與物業管理</h3><p>地稅、管理費、租賃</p></div>
+</div>
+</div></section>
+
+<section id="calculator"><div class="wrap">
+<h2>在澳洲買房，需要準備多少資金？</h2>
+<p class="lead">購屋價格不等於實際購屋成本。除了房價，還需要考慮印花稅、外國買家附加稅、外國投資審核費、律師費及其他交易成本。</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">購屋成本計算器</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">租金收益率計算器</button>
+</div>
+
+<div class="calc" id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="panel">
+<label for="city">購屋城市</label>
+<select id="city"><option value="NSW">Sydney｜雪梨（NSW）</option><option value="VIC">Melbourne｜墨爾本（VIC）</option><option value="QLD">Brisbane｜布里斯本（QLD）</option><option value="QLD">Gold Coast｜黃金海岸（QLD）</option><option value="WA">Perth｜伯斯（WA）</option></select>
+<label for="price">房屋價格（AUD）</label>
+<input id="price" type="number" min="0" step="10000" value="800000" inputmode="numeric">
+<label for="who">購屋身份</label>
+<select id="who"><option value="res">澳洲公民／永久居民</option><option value="for" selected>外國買家</option></select>
+<label for="type">房屋類型</label>
+<select id="type"><option value="new">新建住宅（含預售）</option><option value="old">既有住宅</option><option value="land">土地</option></select>
+<label for="loan">是否申請貸款</label>
+<select id="loan"><option value="0">否</option><option value="1">是</option></select>
+<label for="lvr">貸款成數（%）</label>
+<input id="lvr" type="number" min="0" max="100" value="60">
+</div>
+<div class="panel" aria-live="polite">
+<table id="out"></table>
+<div id="alert"></div>
+<p class="note">此為估算值，非正式稅務報價。印花稅採簡化級距，律師費 AUD 2,000 與其他費用 AUD 1,500 為假設值；費率依州、身份、物件類型及交易日期而異，請於交易前向州政府、FIRB 及律師確認。規則資料最後整理日期：2026 年 11 月。</p>
+<p><a class="btn" href="#contact">免費預約 Betty 購屋諮詢</a></p>
+</div>
+</div>
+
+<div class="calc" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="panel">
+<div class="two">
+<div><label for="y_price">購屋價格（AUD）</label><input id="y_price" type="number" value="800000"></div>
+<div><label for="y_rent">每週租金（AUD）</label><input id="y_rent" type="number" value="600"></div>
+<div><label for="y_wk">每年出租週數</label><input id="y_wk" type="number" min="0" max="52" value="50"></div>
+<div><label for="y_mgmt">每年管理費（AUD）</label><input id="y_mgmt" type="number" value="2400"></div>
+<div><label for="y_hold">地稅及其他持有費用／年</label><input id="y_hold" type="number" value="5000"></div>
+<div><label for="y_loan">貸款金額（AUD）</label><input id="y_loan" type="number" value="480000"></div>
+<div><label for="y_rate">貸款利率（%）</label><input id="y_rate" type="number" step="0.1" value="6"></div>
+<div><label for="y_mode">貸款方式</label><select id="y_mode"><option value="io">只付利息</option><option value="pi">本息攤還（30 年）</option></select></div>
+</div>
+</div>
+<div class="panel" aria-live="polite">
+<h3>這間房子，租金收益率是多少？</h3>
+<table id="yout"></table>
+<p class="note">毛租金收益率 = 年租金 ÷ 購屋價格 × 100%。淨租金收益率 = (年租金 − 管理費 − 持有費用) ÷ 購屋價格 × 100%。結果為初步估算。</p>
+</div>
+</div>
+<p class="note">第二階段將加入購屋預算計算器（Property Budget Planner）。</p>
+</div></section>
+
+<section id="listings"><div class="wrap">
+<h2>從市場研究，進一步了解實際房源。</h2>
+<p class="lead">整理澳洲各城市的新建住宅、預售建案及精選物件，提供地點、周邊機能、產品特色與價格資訊。每個房源頁面會標明預估價格與正式售價的差異、實際可售狀態，以及資訊更新日期。</p>
+<p class="note">房源即將上線。想先了解適合的建案，請<a href="#contact">預約諮詢</a>。</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About Betty</h2>
+<p class="lead">你好，我是 Betty。我有市場研究、品牌行銷及跨文化溝通背景，曾在澳洲布里斯本留學，對澳洲的城市生活、教育環境及市場發展有一定了解。目前專注於澳洲房地產市場，協助有意在澳洲置產的海外買家，從城市選擇、區域研究到房源評估，逐步了解購屋過程。</p>
+<div class="grid">
+<div class="item"><h3>城市及區域研究</h3></div><div class="item"><h3>房地產市場資訊整理</h3></div><div class="item"><h3>新建住宅及建案介紹</h3></div><div class="item"><h3>海外買家需求分析</h3></div><div class="item"><h3>購屋流程及物件諮詢</h3></div>
+</div>
+<p><strong>讓每一個購屋決定，都建立在充分了解之上。</strong></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>開始規劃你的澳洲置產計畫。</h2>
+<p class="lead">每個人的購屋目的、預算及時間規劃都不同。可以先從需求分析開始。</p>
+<form class="panel" id="form" style="margin-top:24px" onsubmit="return false">
+<div class="two">
+<div><label for="f_name">姓名</label><input id="f_name" required></div>
+<div><label for="f_mail">Email</label><input id="f_mail" type="email" required></div>
+<div><label for="f_tel">聯絡電話</label><input id="f_tel" type="tel"></div>
+<div><label for="f_goal">購屋目的</label><select id="f_goal"><option>留學</option><option>投資</option><option>自住</option><option>移居</option><option>資產配置</option></select></div>
+<div><label for="f_bud">預算</label><select id="f_bud"><option>AUD 50 萬以下</option><option>50–80 萬</option><option>80–120 萬</option><option>120–200 萬</option><option>200 萬以上</option></select></div>
+<div><label for="f_time">預計購屋時間</label><select id="f_time"><option>3 個月內</option><option>半年內</option><option>一年內</option><option>尚在研究</option></select></div>
+</div>
+<label>有興趣的城市（可複選）</label>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">
+<label style="margin:0"><input type="checkbox" style="width:auto"> 墨爾本</label><label style="margin:0"><input type="checkbox" style="width:auto"> 布里斯本</label><label style="margin:0"><input type="checkbox" style="width:auto"> 雪梨</label><label style="margin:0"><input type="checkbox" style="width:auto"> 黃金海岸</label><label style="margin:0"><input type="checkbox" style="width:auto"> 伯斯</label>
+</div>
+<label for="f_msg">想了解的內容</label><textarea id="f_msg" rows="3"></textarea>
+<p><button class="btn" type="submit">提交需求，預約免費初步諮詢</button></p>
+</form>
+<div class="ok" id="ok"><h3>感謝你的填寫！</h3><p>Betty 將依據你提供的需求，進一步了解你的購屋方向及相關資訊。</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<strong>Betty | Australia Property Insight</strong>
+<p>Instagram　·　Threads　·　LINE　</p>
+<p>本網站內容僅供參考，不構成法律、稅務或財務建議。</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const aud=n=>"AUD "+Math.round(n).toLocaleString("en-AU");
+const T={
+NSW:[[0,0,.0125],[17000,212,.015],[36000,497,.0175],[97000,1564,.035],[364000,10909,.045],[1212000,49069,.055]],
+VIC:[[0,0,.014],[25000,350,.024],[130000,2870,.06]],
+QLD:[[0,0,0],[5000,0,.015],[75000,1050,.035],[540000,17325,.045],[1000000,38025,.0575]],
+WA:[[0,0,.019],[120000,2280,.0285],[150000,3135,.038],[360000,11115,.0475],[725000,28453,.0515]]};
+const SUR={NSW:.09,VIC:.08,QLD:.08,WA:.07};
+function duty(s,v){if(s==="VIC"&&v>960000)return v*.055;let r=T[s][0];for(const b of T[s])if(v>=b[0])r=b;return r[1]+(v-r[0])*r[2];}
+function firb(v){if(v<=0)return 0;return 14100*Math.ceil(v/1000000);}
+function row(a,b,c){return `<tr${c?' class="total"':''}><td>${a}</td><td>${b}</td></tr>`;}
+function calc(){
+ const v=+$("price").value||0,s=$("city").value,f=$("who").value==="for",t=$("type").value,L=$("loan").value==="1";
+ const d=duty(s,v),sur=f?v*SUR[s]:0,fr=f?firb(v):0,legal=2000,other=1500;
+ const tot=v+d+sur+fr+legal+other,fees=tot-v,loan=L?v*(+$("lvr").value||0)/100:0;
+ let h=row("房屋價格",aud(v))+row("預估印花稅",aud(d));
+ if(f)h+=row("外國買家附加稅（"+SUR[s]*100+"%）",aud(sur))+row("FIRB 申請費（估）",aud(fr));
+ h+=row("律師費及其他交易成本",aud(legal+other))+row("預估購屋總成本",aud(tot),1);
+ if(L)h+=row("預估貸款金額",aud(loan));
+ h+=row("預估需要準備的現金",aud(tot-loan),1);
+ $("out").innerHTML=h;
+ let w="";
+ if(f&&t==="old")w='<div class="warn">外國買家購買既有住宅，原則上受 2025 年 4 月 1 日至 2029 年 6 月 30 日的購買限制，僅有有限例外。請先向專業人士確認資格。</div>';
+ else if(f)w='<div class="warn">外國買家購屋通常需先取得 FIRB 核准，且各州附加稅規定可能變動。</div>';
+ $("alert").innerHTML=w;
+}
+function yld(){
+ const g=id=>+$(id).value||0,p=g("y_price"),rent=g("y_rent")*Math.min(52,g("y_wk")),hold=g("y_mgmt")+g("y_hold"),L=g("y_loan"),r=g("y_rate")/1200;
+ let pay=$("y_mode").value==="io"?L*r*12:(r>0?L*r/(1-Math.pow(1+r,-360))*12:L/30);
+ const cf=rent-hold-pay,pc=x=>p>0?(x/p*100).toFixed(2)+"%":"—";
+ $("yout").innerHTML=row("年租金收入",aud(rent))+row("毛租金收益率",pc(rent))+row("年度持有成本",aud(hold))+row("年度貸款支出",aud(pay))+row("預估淨現金流",aud(cf),1)+row("淨租金收益率",pc(rent-hold),1);
+}
+document.querySelectorAll("#p1 input,#p1 select").forEach(e=>e.addEventListener("input",calc));
+document.querySelectorAll("#p2 input,#p2 select").forEach(e=>e.addEventListener("input",yld));
+[["t1","p1"],["t2","p2"]].forEach(([b,p])=>$(b).addEventListener("click",()=>{
+ ["t1","t2"].forEach(x=>$(x).setAttribute("aria-selected",x===b));
+ $("p1").hidden=p!=="p1";$("p2").hidden=p!=="p2";}));
+$("form").addEventListener("submit",()=>{$("form").style.display="none";$("ok").style.display="block";});
+calc();yld();
+</script>
+</body>
+</html>
